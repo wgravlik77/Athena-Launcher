@@ -92,24 +92,7 @@ void LaunchController::decideAccount()
         m_accountToUse = accounts->at(instanceAccountIndex);
     }
 
-    const bool offline = m_wantedLaunchMode == LaunchMode::Offline;
-    if (!offline && !accounts->anyAccountIsValid()) {
-        auto reply = CustomMessageBox::selectable(m_parentWidget, tr("No Accounts"),
-                                                  tr("Online play requires a Microsoft account that owns Minecraft. "
-                                                     "Would you like to open the account manager to add an account now?"),
-                                                  QMessageBox::Information, QMessageBox::Yes | QMessageBox::No)
-                         ->exec();
-
-        if (reply == QMessageBox::Yes) {
-            // Open the account manager.
-            APPLICATION->ShowGlobalSettings(m_parentWidget, "accounts");
-        } else if (reply == QMessageBox::No) {
-            // Do not open "profile select" dialog.
-            return;
-        }
-    }
-
-    if (!m_accountToUse && (offline || accounts->anyAccountIsValid())) {
+    if (!m_accountToUse) {
         // If no default account is set, ask the user which one to use.
         ProfileSelectDialog selectDialog(tr("Which account would you like to use?"), ProfileSelectDialog::GlobalDefaultCheckbox,
                                          m_parentWidget);
@@ -133,36 +116,17 @@ LaunchDecision LaunchController::decideLaunchMode()
         return LaunchDecision::Continue;
     }
 
-    const auto* accounts = APPLICATION->accounts();
-    if (m_wantedLaunchMode == LaunchMode::Offline) {
-        if (!m_accountToUse && accounts->count() != 0) {
-            return LaunchDecision::Abort;
-        }
+    if (!m_accountToUse && APPLICATION->accounts()->count() != 0) {
+        return LaunchDecision::Abort;
+    }
+
+    if (!m_accountToUse || m_wantedLaunchMode == LaunchMode::Offline || m_accountToUse->accountType() == AccountType::Offline) {
         m_actualLaunchMode = LaunchMode::Offline;
         return LaunchDecision::Continue;
     }
 
-    if (!m_accountToUse) {
-        m_actualLaunchMode = accounts->count() == 0 ? LaunchMode::Offline : LaunchMode::Demo;
-        return LaunchDecision::Continue;
-    }
-
-    MinecraftAccountPtr accountToCheck = nullptr;
-
-    if (m_accountToUse->accountType() != AccountType::Offline) {
-        accountToCheck = m_accountToUse->ownsMinecraft() ? m_accountToUse : nullptr;
-    } else if (const auto defaultAccount = accounts->defaultAccount(); defaultAccount && defaultAccount->ownsMinecraft()) {
-        accountToCheck = defaultAccount;
-    } else {
-        for (int i = 0; i < accounts->count(); i++) {
-            if (const auto account = accounts->at(i); account->ownsMinecraft()) {
-                accountToCheck = account;
-                break;
-            }
-        }
-    }
-
-    if (!accountToCheck) {
+    const auto accountToCheck = m_accountToUse;
+    if (!accountToCheck->ownsMinecraft()) {
         m_actualLaunchMode = LaunchMode::Demo;
         return LaunchDecision::Continue;
     }
