@@ -1,12 +1,16 @@
-<div align="center">
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" width="400" alt="Athena Launcher">
+</p>
 
-<img src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" width="400" alt="01-athena-launcher-logo" />
+<h1 align="center">Athena Launcher</h1>
 
-# Athena Launcher
+<p align="center">
+  A convenient, fast, and comfortable launcher made with sincere soul :)<br>
+  To start, please read the instructions.
+</p>
 
-A convenient, fast, and comfortable launcher made with sincere soul :)
-To start, please read the instructions.
-
-[![My Skills](https://skillicons.dev/icons?i=cpp)](https://skillicons.dev)
-
-</div>
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="60">
+  </a>
+</p>
