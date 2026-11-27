@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/documents">
+        <file alias="COPYING.md">licenses.txt</file>
+        <file>credits.html</file>
+    </qresource>
+</RCC>
+
