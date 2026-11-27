@@ -1,6 +1,6 @@
 
 
-<img width="1254" height="1254" alt="01-athena-profile-dark" src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" />
+<img width="313,5" height="313,5" alt="01-athena-launcher-logo" src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" />
 
 
 <h3> Athena Launcher </h3>
