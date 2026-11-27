@@ -18,6 +18,8 @@ BEGIN
                         VALUE "CompanyName", "@Launcher_Authors@"
                         VALUE "FileDescription", "@Launcher_DisplayName@"
                         VALUE "FileVersion", "@Launcher_VERSION_NAME4@"
+                        VALUE "InternalName", "@Launcher_APP_BINARY_NAME@"
+                        VALUE "OriginalFilename", "@Launcher_APP_BINARY_NAME@.exe"
                         VALUE "ProductName", "@Launcher_DisplayName@"
                         VALUE "ProductVersion", "@Launcher_VERSION_NAME4@"
                 END
