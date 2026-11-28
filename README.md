@@ -1,4 +1,4 @@
-<p align="center">
+<p align="center" border-radius: 30px; >
   <img src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" width="200" alt="Athena Launcher">
 </p>
 
