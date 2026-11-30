@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" width="84" alt="Athena Launcher">
+  <img src="https://github.com/user-attachments/assets/998f7898-2bf4-4b5a-9735-9e71fc9a69a6" width="140" alt="Athena Launcher">
 </p>
 
 <h1 align="center">Athena Launcher</h1>
@@ -11,6 +11,6 @@
 
 <p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="60">
+    <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="45">
   </a>
 </p>
